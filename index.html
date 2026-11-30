@@ -2,6 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c1c1e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Монтаж-счётчик</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -548,5 +552,6 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.target.clo
 })();
 }
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
