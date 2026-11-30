@@ -63,11 +63,11 @@ body.arc .back{display:inline-block}body.arc #newp,body.arc #ah,body.arc #arch,b
 .addc:hover{background:var(--card2)}
 .status{color:var(--mute);padding:10px 0}.status:empty{display:none}
 h2{margin:30px 0 8px 4px;font:600 13px Inter,system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;text-align:left}
-#lh{margin-top:30px}
+#lh{margin-top:0}
 .shb{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.shb svg{width:14px;height:14px;transition:transform .2s}.shb[aria-expanded=true] svg{transform:rotate(180deg)}
 .panel{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:2px 14px}
 .cp{margin-bottom:12px}
-.panel.colp{cursor:pointer}.panel.colp:hover{box-shadow:0 0 0 1px light-dark(#d2d2d7,#3a3a3c)}
+.panel.colp{cursor:pointer}.panel.colp:has(.edli){cursor:default;box-shadow:none!important}.panel.colp:hover{box-shadow:0 0 0 1px light-dark(#d2d2d7,#3a3a3c)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;gap:10px;align-items:center;padding:8px 0}
 .list li.grp{position:relative;justify-content:center;padding:12px 0 10px;border-bottom:1px solid var(--line);margin:0 -14px;padding-inline:14px}
@@ -76,15 +76,15 @@ h2{margin:30px 0 8px 4px;font:600 13px Inter,system-ui,sans-serif;color:var(--mu
 .gr{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:0}
 .srt{width:30px;height:30px;padding:7px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:8px}.srt:hover{color:var(--acc);background:var(--card2)}.srt svg{width:100%;height:100%;display:block}
 .srt.wait{color:var(--acc);animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.4}}
-.list li.fh{padding:12px 0 2px;font:500 12px Inter,system-ui,sans-serif;color:var(--mute);gap:4px;cursor:pointer}
-.list li.fh:hover{color:var(--ink)}.list li.fh.nof{color:var(--red)}.list li.fh.nof svg{width:11px;height:11px;flex:none}
+.list li.fh{padding:12px 0 2px;font:500 12px Inter,system-ui,sans-serif;color:var(--mute);gap:4px}
+.fhn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;border-radius:6px;transition:color .15s}.fhn:hover{color:var(--ink)}.list li.fh.nof{color:var(--red)}.list li.fh.nof svg{width:11px;height:11px;flex:none}
 .fcp{width:22px;height:22px;padding:4px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer;opacity:.7}.fcp:hover{opacity:1;color:var(--acc);background:var(--card2)}.fcp svg{width:100%;height:100%;display:block}
 .list li.it{position:relative;margin-inline:-8px;padding:8px;border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background .15s}
 .list li.it+li.it::before{content:'';position:absolute;left:48px;right:8px;top:0;height:1px;background:var(--line)}
 .list li.it:hover{background:var(--card2)}.list li.it:hover::before,.list li.it:hover+li.it::before,.list li.dragging::before,.list li.dragging+li.it::before{opacity:0}
 .panel.colp li.peek:hover,.panel.colp li.peek:active{background:none}
 .eb{flex:none;width:30px;height:30px;padding:7px;border:0;border-radius:8px;background:none;color:var(--c);cursor:pointer}.eb:hover{background:var(--card)}.eb svg{width:100%;height:100%;display:block}
-.lt{flex:1;min-width:0}.lt b{display:block;font-weight:500;font-size:15px;line-height:1.3;cursor:copy;overflow-wrap:anywhere}
+.lt{flex:1;min-width:0}.lt b{display:block;font-weight:500;font-size:15px;line-height:1.3;cursor:copy;overflow-wrap:anywhere;transition:opacity .15s}.lt b:hover{opacity:.55}.lt b:active{opacity:.35}
 .lt b .ok{display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--green)}
 .lt b.dup{color:var(--red)}.dupt{display:inline-block;margin-left:4px;font-size:11px;font-weight:600;color:var(--red)}
 .lt small.lu{display:flex;min-width:0;margin-top:1px}
@@ -149,6 +149,32 @@ body.arc #sh,body.arc #stats{display:none}
 .fly{position:fixed;font:600 18px Inter,system-ui,sans-serif;pointer-events:none;z-index:9;color:var(--acc)!important;animation:fly .7s ease-out forwards}
 @keyframes fly{0%{transform:translate(-50%,0);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.list li.grp:has([data-tog]){cursor:pointer}
+.gsep{display:inline-block;width:1px;height:16px;margin:0 6px;background:light-dark(#d2d2d7,#3a3a3c);align-self:center;flex:none}
+
+/* мягкие синие кнопки: ярко только при наведении */
+.seg .side{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);transition:background .15s,color .15s,transform .1s}
+.seg .side:hover{background:var(--acc);color:#fff;filter:none}
+.btn.main,.back{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);transition:background .15s,color .15s}
+.btn.main:hover,.back:hover{background:var(--acc);color:#fff;filter:none}
+.addc,.more,.wrap>.acts .btn.main{color:color-mix(in srgb,var(--acc) 65%,var(--mute));transition:color .15s,background .15s}
+.addc:hover,.more:hover{color:var(--acc)}
+.wrap>.acts .btn.main{background:none}.wrap>.acts .btn.main:hover{color:var(--acc);background:var(--card)}
+
+/* ещё тише */
+.addc,.more,.wrap>.acts .btn.main{color:var(--mute)!important;opacity:.75}
+.addc:hover,.more:hover,.wrap>.acts .btn.main:hover{color:var(--acc)!important;opacity:1;background:color-mix(in srgb,var(--card2) 45%,transparent)!important}
+
+.seg .side{background:var(--card2);color:var(--ink);box-shadow:none}.seg .side:hover{background:var(--line);color:var(--ink)}
+
+.trow,.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trow{margin:0 0 6px}.trow .total{margin:0 0 0 4px}
+.hrow{margin:30px 0 8px}.hrow h2{margin:0 0 0 4px}
+.rbt{display:flex;align-items:center;gap:2px}
+.lbtn{border:0;background:none;padding:5px 8px;border-radius:8px;color:var(--mute);font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.lbtn:hover{color:var(--ink);background:color-mix(in srgb,var(--card2) 60%,transparent)}
+.hb2{width:28px;height:28px;padding:6px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;transition:color .15s,background .15s}
+.hb2:hover{color:var(--ink);background:color-mix(in srgb,var(--card2) 60%,transparent)}.hb2 svg{width:100%;height:100%;display:block}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -218,14 +244,13 @@ async function makeDb(){
   <header>
     <div><button class="back" id="back">← К текущему периоду</button><div class="tw"><div class="hw"><h1>Монтаж-счётчик</h1><button class="joke" id="joke" title="Нажми ещё">финал_финал_точно_финал_v7.mp4</button></div><div class="tools"><button class="rel" id="rel" aria-label="Обновить страницу" title="Обновить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button class="hb" id="hu" disabled aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="hb" id="hr" disabled aria-label="Вернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="rel" id="lock" aria-label="Режим редактирования" title="Режим редактирования"></button><button class="per" id="per">…</button></div></div></div>
   </header>
-  <div class="total" id="total"></div>
+  <div class="trow"><div class="total" id="total"></div><div class="rbt"><button class="hb2" id="sheetundo" aria-label="Вернуть таблицу" title="Вернуть таблицу как было до последнего переноса"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="lbtn" id="tosheet">В таблицу</button></div></div>
   <div class="grid" id="grid"></div>
   <div class="status" id="status"></div>
-  <h2 id="lh">Отрендерено за период</h2>
+  <div class="hrow"><h2 id="lh">Отрендерено за период</h2><button class="lbtn" id="newp">Новые 2 недели →</button></div>
   <div id="list"></div>
   <div class="acts">
-    <button class="btn main" id="copy">Скопировать отчёт</button>
-    <button class="btn" id="newp">Новые 2 недели →</button>
+    <button class="btn" id="copy">Скопировать отчёт</button>
     <button class="btn danger" id="clr">Стереть всё за период</button>
   </div>
   <h2 id="sh"><button class="shb" id="shb" aria-expanded="false">Статистика<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></h2>
@@ -309,10 +334,11 @@ function render(){
     const arrow=`<span class="arr${op?' up':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>`;
     const nm=c.id&&g.some(i=>i.link)?`<button class="srt nreq" data-nreq="${esc(c.id)}" title="Подтянуть названия по ссылкам" aria-label="Подтянуть названия"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h10v2M9 5v12M7 17h4"/><path d="M15 13l3 3 3-3M18 9v7"/></svg></button>`:'';
     const srt=c.id&&g.length>1?`<button class="srt" data-sort="${esc(c.id)}" title="Упорядочить по номерам" aria-label="Упорядочить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4"/><path d="M14 5h3v6M14 11h6M14 15h5l-5 5h5"/></svg></button>`:'';
+    const dsc=(cfg.desc||{})[key]!==false;const dir=g.length>1?`<button class="srt" data-dir="${esc(key)}" title="${dsc?'Сейчас по убыванию. Нажми — по возрастанию':'Сейчас по возрастанию. Нажми — по убыванию'}" aria-label="Направление сортировки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${dsc?'<path d="M12 5v14M6 13l6 6 6-6"/>':'<path d="M12 19V5M6 11l6-6 6 6"/>'}</svg></button>`:'';
     const nmTxt=`${esc(c.id?cc.name:'Без клиента')}`;
-    const head=`<li class="grp" style="--c:${esc(cc.color)}"><b class="cn cnl">${g.length}</b>${g.length>N?`<button class="gname" data-tog="${esc(key)}" aria-expanded="${op}" title="${op?'Свернуть':'Показать все'}">${nmTxt}</button>`:`<span class="gname">${nmTxt}</span>`}<span class="gr">${nm}${srt}</span></li>`;
-    g=[...g.filter(i=>!i.folder),...g.filter(i=>i.folder)];const vis=col?g.slice(0,N):g;let body='',pf=null;const multi=new Set(g.map(i=>i.folder||'')).size>1||g.some(i=>i.folder);
-    for(const i of vis){const f=i.folder||'';if(multi&&f!==pf){body+=`<li class="fh${pf===null?' first':''}${f?'':' nof'}" data-fcl="${esc(key)}" data-fn="${esc(f)}" title="Изменить папку">${f?'📁 '+esc(f):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>нет папки'}<button class="fcp" data-fcp="1" title="Скопировать все ролики папки" aria-label="Скопировать папку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></li>`;pf=f}let rh=row(i);if(col)rh=rh.replace('<li class="it','<li data-pk="'+esc(key)+'" class="it peek');body+=rh}
+    const head=`<li class="grp" style="--c:${esc(cc.color)}"><b class="cn cnl">${g.length}</b>${g.length>N?`<button class="gname" data-tog="${esc(key)}" aria-expanded="${op}" title="${op?'Свернуть':'Показать все'}">${nmTxt}</button>`:`<span class="gname">${nmTxt}</span>`}<span class="gr">${nm}${nm&&(dir||srt)?'<i class="gsep"></i>':''}${dir}${srt}</span></li>`;
+    g=[...g.filter(i=>!i.folder),...g.filter(i=>i.folder)];if(dsc)g=[...g.filter(i=>!i.folder).reverse(),...g.filter(i=>i.folder).reverse()];const vis=col?g.slice(0,N):g;let body='',pf=null;const multi=new Set(g.map(i=>i.folder||'')).size>1||g.some(i=>i.folder);
+    for(const i of vis){const f=i.folder||'';if(multi&&f!==pf){body+=`<li class="fh${pf===null?' first':''}${f?'':' nof'}" data-fcl="${esc(key)}" data-fn="${esc(f)}"><span class="fhn" title="Изменить папку">${f?'📁 '+esc(f):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>нет папки'}</span><button class="fcp" data-fcp="1" title="Скопировать все ролики папки" aria-label="Скопировать папку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></li>`;pf=f}let rh=row(i);if(col)rh=rh.replace('<li class="it','<li data-pk="'+esc(key)+'" class="it peek');body+=rh}
     const more=g.length>N&&op?`<li class="mo"><button class="more" data-tog="${esc(key)}" data-up="1">Свернуть</button></li>`:'';
     return `<div class="panel cp${col?' colp':''}" data-pk="${esc(key)}"><ul class="list" data-cl="${esc(key)}">${head}${body}${more}</ul></div>`};
   $('#list').innerHTML=rows.length?cfg.clients.concat(rows.some(i=>!cfg.clients.find(c=>c.id===i.client))?[{id:null}]:[]).map(c=>{const g=rows.filter(i=>c.id?i.client===c.id:!cfg.clients.find(x=>x.id===i.client));return g.length?grpHtml(c,g):''}).join(''):'<div class="panel"><ul class="list"><li class="empty">Пусто. Таймлайн чист, совесть тоже. Жми + когда сдал ролик.</li></ul></div>';
@@ -388,13 +414,32 @@ async function sortClient(cid){const key=i=>i.ord??i.ts;const g=items.filter(i=>
   const befs=ch.map(([it])=>snapOf('items/'+it.id));for(const [it,v] of ch)it.ord=v;render();
   await tx('упорядочить',async()=>{for(let k=0;k<ch.length;k++)await W('update','items/'+ch[k][0].id,{ord:ch[k][1]},befs[k])});toast('Упорядочил')}
 
+
+// ---- Google Таблица ----
+const SHEET_URL='';// адрес веб-приложения Apps Script, задаётся при переносе на сайт
+const sheetName=n=>/^pizhon$/i.test(String(n).trim())?'Пижон':n;
+const dm=ts=>{const d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+function sheetRows(){const P=cur(),all=numbered(P.id),out=[];
+  for(const c of cfg.clients){const g=all.filter(i=>i.client===c.id);if(!g.length)continue;
+    const fo={};for(const i of g){const f=i.folder||'';fo[f]=Math.min(fo[f]??Infinity,i.ord??i.ts)}
+    g.sort((a,b)=>(fo[a.folder||'']-fo[b.folder||''])||(numOf(a)-numOf(b))||((a.ord??a.ts)-(b.ord??b.ts)));
+    for(const i of g)out.push([sheetName(c.name),i.folder||'',label(i),'',750])}
+  return out}
+function sheetPass(){try{return localStorage.getItem('mc_edit_pass')||''}catch(e){return ''}}
+async function sheetCall(body){if(!SHEET_URL)throw new Error('nourl');
+  const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(Object.assign({pass:sheetPass()},body))});const j=await r.json();if(!j.ok)throw new Error(j.err||'fail');return j}
+function sheetErr(err){const m=String(err&&err.message||err);
+  if(m==='nourl')modal(`<h3>Таблица ещё не подключена</h3><div style="color:var(--mute);font-size:14px">Перенос в таблицу заработает на сайте, после подключения.</div><div class="acts"><button class="btn main" data-x>Понятно</button></div>`);
+  else if(m==='pass')toast('Нужен пароль редактирования: нажми на замок');
+  else toast('Таблица не ответила: '+m.slice(0,60))}
 document.addEventListener('click',async e=>{
   const c1=e.target.closest('[data-cp1]');if(c1&&cfg){const it=numbered(cur().id).find(i=>i.id===c1.dataset.cp1);if(it){const txt=label(it)+(it.link?' - '+it.link:'');try{await navigator.clipboard.writeText(txt);toast('Скопировано')}catch(err){modal(`<h3>Скопируй вручную</h3><input readonly value="${esc(txt)}"><button class="btn main" data-x>Готово</button>`)}}return}
   const fcb=e.target.closest('.fcp');if(fcb&&cfg){const li=fcb.closest('li.fh'),f=li.dataset.fn,cid=li.dataset.fcl;const key=i=>i.ord??i.ts;const rows=numbered(cur().id).filter(i=>i.client===cid&&(i.folder||'')===f);
     const txt=rows.map(i=>label(i)+(i.link?' - '+i.link:'')).join('\n\n');if(!txt){toast('Папка пустая');return}
     try{await navigator.clipboard.writeText(txt);toast('Скопировано роликов: '+rows.length)}catch(err){modal(`<h3>Скопируй вручную</h3><textarea readonly>${esc(txt)}</textarea><button class="btn main" data-x>Готово</button>`)}return}
-  const fhe=e.target.closest('li.fh');if(fhe&&db&&cfg){const f=fhe.dataset.fn,cid=fhe.dataset.fcl;modal(`<h3>${f?'Папка':'Ролики без папки'}</h3><div style="color:var(--mute);font-size:14px">${f?'Новое название применится ко всем роликам этой папки':'Укажи папку для всех роликов без папки'}</div><input id="fr" placeholder="Например: Месяц 2 Неделя 2" value="${esc(f)}"><div class="acts"><button class="btn main" data-frok="1" data-fold-old="${esc(f)}" data-fold-cl="${esc(cid)}">Сохранить</button><button class="btn" data-x>Отмена</button></div>`);$('#fr').focus();return}
-  const pc=e.target.closest('.panel.colp');if(pc&&!e.target.closest('button,a,.lt b')){toggleG(pc.dataset.pk,true);return}
+  const fhn=e.target.closest('.fhn'),fhe=fhn&&fhn.closest('li.fh');if(fhe&&db&&cfg){const f=fhe.dataset.fn,cid=fhe.dataset.fcl;modal(`<h3>${f?'Папка':'Ролики без папки'}</h3><div style="color:var(--mute);font-size:14px">${f?'Новое название применится ко всем роликам этой папки':'Укажи папку для всех роликов без папки'}</div><input id="fr" placeholder="Например: Месяц 2 Неделя 2" value="${esc(f)}"><div class="acts"><button class="btn main" data-frok="1" data-fold-old="${esc(f)}" data-fold-cl="${esc(cid)}">Сохранить</button><button class="btn" data-x>Отмена</button></div>`);$('#fr').focus();return}
+  const pc=e.target.closest('.panel.colp');if(pc&&!pc.querySelector('.edli')&&!e.target.closest('button,a,.lt b,.fhn,input,textarea,.edli')){toggleG(pc.dataset.pk,true);return}
+  const gh=e.target.closest('li.grp');if(gh&&!e.target.closest('button,a')){if(gh.closest('.panel').querySelector('.edli'))return;const tg=gh.querySelector('[data-tog]');if(tg){const key=tg.dataset.tog;if(openG.has(key))collapseG(key,false);else toggleG(key,true)}return}
   const tb=e.target.closest('.lt b');if(tb&&Date.now()-noClick>400){const li=tb.closest('li.it');const it=li&&items.find(x=>x.id===li.dataset.id);if(it){const nm=tb.firstChild?tb.firstChild.textContent.trim():'';try{await navigator.clipboard.writeText(nm);toast('Название скопировано')}catch(err){modal(`<h3>Скопируй вручную</h3><input readonly value="${esc(nm)}"><button class="btn main" data-x>Готово</button>`)}return}}
   const t=e.target.closest('button');if(!t)return;
   if(e.target===$('#modal'))close();
@@ -414,6 +459,7 @@ document.addEventListener('click',async e=>{
   else if(t.id==='totop')scrollTo({top:0,behavior:'smooth'});
   else if(t.id==='hu')await undo();
   else if(t.id==='hr')await redo();
+  else if(d.dir){const k=d.dir,nd=Object.assign({},cfg.desc||{});nd[k]=nd[k]===false;cfg.desc=nd;render();try{await db.doc('cfg/main').update({desc:nd})}catch(err){toast('Не сохранилось')}}
   else if(d.sort)await sortClient(d.sort);
   else if(d.nreq)await pullNames(d.nreq);
   else if(t.id==='lock'){if(db.isEditor()){modal(`<h3>Выйти из редактирования?</h3><div style="color:var(--mute);font-size:14px">Останется только просмотр. Чтобы снова менять, понадобится пароль.</div><div class="acts"><button class="btn" data-x>Отмена</button><button class="btn main" data-lout>Выйти</button></div>`)}else{await db.login();updLock()}}
@@ -432,6 +478,12 @@ document.addEventListener('click',async e=>{
   else if(d.edit){editing=d.edit;render()}
   else if(d.save){const title=$('#et').value.trim(),link=$('#el').value.trim(),folder=$('#ef').value.trim();editing=null;render();await tx('изменение ролика',()=>W('update','items/'+d.save,{title:title||nameFromLink(link),link,folder}))}
   else if(t.id==='copy'){const P=cur();copyText(report(P.id,P.start,pend(P)))}
+  else if(t.id==='tosheet'){const rows=sheetRows(),n=rows.filter(Boolean).length;if(!n){toast('Нечего переносить');return}const P=cur();
+    modal(`<h3>Перенести в таблицу?</h3><div>Таблица заполнится заново: ${n} ${plural(n)}, ${(n*750).toLocaleString('ru-RU')} ₽, период ${dm(P.start)}–${dm(pend(P))}. Старый вариант сохраню, его можно вернуть кнопкой «↶ Таблица».</div><div class="acts"><button class="btn main" data-shok>Перенести</button><button class="btn" data-x>Отмена</button></div>`)}
+  else if('shok' in d){close();const P=cur(),rows=sheetRows();toast('Переношу в таблицу…');
+    try{const j=await sheetCall({action:'fill',rows,period:dm(P.start)+'-'+dm(pend(P)),periodLong:dm(P.start)+' - '+dm(pend(P))});toast('В таблице: '+j.rows+' '+plural(j.rows)+(j.total?', итого '+Number(j.total).toLocaleString('ru-RU')+' ₽':''))}catch(err){sheetErr(err)}}
+  else if(t.id==='sheetundo')modal(`<h3>Вернуть таблицу?</h3><div>Таблица станет такой, какой была до последнего переноса. Нажмёшь ещё раз — вернётся обратно.</div><div class="acts"><button class="btn main" data-shun>Вернуть</button><button class="btn" data-x>Отмена</button></div>`);
+  else if('shun' in d){close();toast('Возвращаю таблицу…');try{await sheetCall({action:'undo'});toast('Таблица возвращена')}catch(err){sheetErr(err)}}
   else if(t.id==='newp'){const n=items.filter(i=>i.period===cfg.period.id).length;modal(`<h3>Закрыть период?</h3><div>${n} ${plural(n)} уйдут в архив, счётчики обнулятся. Отчёт сначала скопирую.</div><div class="acts"><button class="btn main" data-np>Да, новые 2 недели</button><button class="btn" data-x>Отмена</button></div>`)}
   else if('np' in d){close();const now=Date.now();copyText(report(cfg.period.id,cfg.period.start,pend(cfg.period)));await saveCfg({past:(cfg.past||[]).concat({id:cfg.period.id,start:cfg.period.start,end:pend(cfg.period)}),period:{id:'p'+now,start:now,end:now+13*DAY}})}
   else if(t.id==='addc')modal(`<h3>Новый клиент</h3><input id="cn" placeholder="Имя или проект"><div class="acts"><button class="btn main" data-cadd>Добавить</button><button class="btn" data-x>Отмена</button></div>`),$('#cn').focus();
@@ -471,7 +523,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('li.it'))e.preve
 function endDrag(){cancelPress();if(!drag)return;const {li,ul}=drag;drag=null;noClick=Date.now();
   li.style.transition='transform .2s cubic-bezier(.2,.9,.3,1)';li.style.transform='';
   setTimeout(async()=>{li.classList.remove('dragging');document.body.classList.remove('drag');li.style.transition='';
-    const ids=[...ul.querySelectorAll('li.it')].map(x=>x.dataset.id),its=ids.map(id=>items.find(i=>i.id===id)).filter(Boolean);
+    const ids=[...ul.querySelectorAll('li.it')].map(x=>x.dataset.id);if((cfg.desc||{})[ul.dataset.cl]!==false)ids.reverse();const its=ids.map(id=>items.find(i=>i.id===id)).filter(Boolean);
     const key=i=>i.ord??i.ts,all=items.filter(i=>i.period===its[0]?.period&&i.client===its[0]?.client).sort((a,b)=>key(a)-key(b));
     const visSet=new Set(ids),slots=all.filter(i=>visSet.has(i.id)).map(key);
     const ch=[];its.forEach((it,k)=>{if(key(it)!==slots[k]){const b=snapOf('items/'+it.id);ch.push([it,slots[k],b])}});
