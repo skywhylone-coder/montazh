@@ -416,7 +416,7 @@ async function sortClient(cid){const key=i=>i.ord??i.ts;const g=items.filter(i=>
 
 
 // ---- Google Таблица ----
-const SHEET_URL='';// адрес веб-приложения Apps Script, задаётся при переносе на сайт
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxRFzL0h7rMxw6_KbA2ZGd1h9y-tng_kO0jftVXpA_C760TFBED07wVGEXc4keFpEcP/exec';// адрес веб-приложения Apps Script, задаётся при переносе на сайт
 const sheetName=n=>/^pizhon$/i.test(String(n).trim())?'Пижон':n;
 const dm=ts=>{const d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
 function sheetRows(){const P=cur(),all=numbered(P.id),out=[];
@@ -426,7 +426,7 @@ function sheetRows(){const P=cur(),all=numbered(P.id),out=[];
     for(const i of g)out.push([sheetName(c.name),i.folder||'',label(i),'',750])}
   return out}
 function sheetPass(){try{return localStorage.getItem('mc_edit_pass')||''}catch(e){return ''}}
-async function sheetCall(body){if(!SHEET_URL)throw new Error('nourl');
+async function sheetCall(body){if(!SHEET_URL)throw new Error('nourl');if(!sheetPass()&&db&&db.login){await db.login();if(!sheetPass())throw new Error('pass')}
   const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(Object.assign({pass:sheetPass()},body))});const j=await r.json();if(!j.ok)throw new Error(j.err||'fail');return j}
 function sheetErr(err){const m=String(err&&err.message||err);
   if(m==='nourl')modal(`<h3>Таблица ещё не подключена</h3><div style="color:var(--mute);font-size:14px">Перенос в таблицу заработает на сайте, после подключения.</div><div class="acts"><button class="btn main" data-x>Понятно</button></div>`);
