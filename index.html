@@ -1648,11 +1648,11 @@ function flip(nodes,move){const before=new Map(nodes.map(n=>[n,n.getBoundingClie
 document.addEventListener('pointermove',e=>{
   if(press){if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>8)cancelPress();return}
   if(!drag)return;e.preventDefault();if(!drag.moved){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7)return;drag.moved=true}const {li,ul}=drag;
-  const sib=[...ul.querySelectorAll('li.it')].filter(x=>x!==li);let target=null;
-  for(const s of sib){const r=s.getBoundingClientRect();if(e.clientY<r.top+r.height/2){target=s;break}}
-  const curNext=[...ul.querySelectorAll('li.it')];const idx=curNext.indexOf(li);
-  const wantBefore=target,isSame=target?curNext[idx+1]===target:idx===curNext.length-1;
-  if(!isSame&&sib.length)flip(sib,()=>{if(wantBefore)ul.insertBefore(li,wantBefore);else sib[sib.length-1].after(li)});
+  const cand=[...ul.children].filter(x=>x!==li&&(x.matches('li.it')||(x.matches('li.fh')&&!x.classList.contains('first'))));let target=null;
+  for(const s of cand){const r=s.getBoundingClientRect();if(e.clientY<r.top+r.height/2){target=s;break}}
+  const its0=cand.filter(x=>x.matches('li.it')),lastIt=its0[its0.length-1];
+  const isSame=target?li.nextElementSibling===target:(lastIt?lastIt.nextElementSibling===li||!lastIt:true);
+  if(!isSame&&cand.length){const fl=[...ul.children].filter(x=>x!==li&&x.matches('li.it,li.fh,li.mo'));flip(fl,()=>{if(target)ul.insertBefore(li,target);else if(lastIt)lastIt.after(li)})}
   const r=li.getBoundingClientRect(),natural=r.top-drag.ty;drag.ty=e.clientY-drag.off-natural;li.style.transition='none';li.style.transform=`translateY(${drag.ty}px) scale(1.03)`});
 document.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('li.it'))e.preventDefault()});
@@ -1660,12 +1660,14 @@ function endDrag(){cancelPress();if(!drag)return;const {li,ul}=drag,mv=drag.move
   if(!mv){li.style.transition='transform .2s cubic-bezier(.2,.9,.3,1)';li.style.transform='';setTimeout(()=>{li.classList.remove('dragging');document.body.classList.remove('drag');li.style.transition='';ctxMenu(li.dataset.id)},120);return}
   li.style.transition='transform .2s cubic-bezier(.2,.9,.3,1)';li.style.transform='';
   setTimeout(async()=>{li.classList.remove('dragging');document.body.classList.remove('drag');li.style.transition='';
+    let hp=li.previousElementSibling;while(hp&&!hp.matches('li.fh'))hp=hp.previousElementSibling;const nf=hp?hp.dataset.fn:null,mit=items.find(i=>i.id===li.dataset.id);
+    const fch=mit&&nf!==null&&(mit.folder||'')!==nf?[mit,nf,snapOf('items/'+mit.id)]:null;
     const ids=[...ul.querySelectorAll('li.it')].map(x=>x.dataset.id);if((cfg.desc||{})[ul.dataset.cl]!==false)ids.reverse();const its=ids.map(id=>items.find(i=>i.id===id)).filter(Boolean);
     const key=i=>i.ord??i.ts,all=items.filter(i=>i.period===its[0]?.period&&i.client===its[0]?.client).sort((a,b)=>key(a)-key(b));
     const visSet=new Set(ids),slots=all.filter(i=>visSet.has(i.id)).map(key);
     const ch=[];its.forEach((it,k)=>{if(key(it)!==slots[k]){const b=snapOf('items/'+it.id);ch.push([it,slots[k],b])}});
-    for(const [it,v] of ch)it.ord=v;render();if(!ch.length)return;
-    await tx('перестановка',async()=>{for(const [it,v,b] of ch)await W('update','items/'+it.id,{ord:v},b)})},210)}
+    for(const [it,v] of ch)it.ord=v;if(fch)fch[0].folder=fch[1];render();if(!ch.length&&!fch)return;
+    await tx(fch?'в папку':'перестановка',async()=>{for(const [it,v,b] of ch)await W('update','items/'+it.id,fch&&it===fch[0]?{ord:v,folder:fch[1]}:{ord:v},b);if(fch&&!ch.some(c=>c[0]===fch[0]))await W('update','items/'+fch[0].id,{folder:fch[1]},fch[2])});if(fch)toast('Перенёс в папку '+(fch[1]?'«'+fch[1]+'»':'«без папки»'))},210)}
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 addEventListener('scroll',()=>{$('#totop').classList.toggle('on',scrollY>300)},{passive:true});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
