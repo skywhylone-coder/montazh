@@ -7,7 +7,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Монтаж-счётчик</title>
+<title>ЗППП</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1028,7 +1028,7 @@ async function makeDb(){
 <div class="wrap">
   <div class="tabh" id="tabh"><button class="tback" id="tback" aria-label="Назад к архиву" title="Назад к архиву"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="tabt"></h1><p id="tabs"></p></div>
   <header>
-    <div><button class="back" id="back">← К текущему периоду</button><div class="tw"><div class="hw"><h1>Монтаж-счётчик</h1><button class="joke" id="joke" title="Нажми ещё">финал_финал_точно_финал_v7.mp4</button></div><div class="tools"><button class="per" id="per">…</button></div></div></div>
+    <div><button class="back" id="back">← К текущему периоду</button><div class="tw"><div class="hw"><h1>ЗППП</h1><button class="joke" id="joke" title="Нажми ещё">финал_финал_точно_финал_v7.mp4</button></div><div class="tools"><button class="per" id="per">…</button></div></div></div>
   </header>
   <div class="hist"><button class="hb" id="lock" aria-label="Режим редактирования" title="Режим редактирования"></button><button class="hb" id="hu" disabled aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="hb" id="hr" disabled aria-label="Вернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
 <div class="trow"><div class="total" id="total"></div></div>
@@ -1220,7 +1220,7 @@ function reportImage(){const P=cur(),rows=numbered(P.id);if(!rows.length){toast(
   x.font='600 32px '+F;x.fillStyle='#8e8e93';const cn=String(g.r.length);x.fillText(cn,Wd-PAD-x.measureText(cn).width,y);y+=4;let pf=null;
   for(const i of g.r){if((i.folder||'')!==pf){pf=i.folder||'';if(pf){y+=44;x.font='500 26px '+F;x.fillStyle='#8e8e93';x.fillText('📁 '+pf,PAD,y)}}
    y+=LH;x.font='500 30px '+F;x.fillStyle='#636366';const num=String(i.n)+'.';x.fillText(num,PAD,y);x.fillStyle='#f2f2f7';x.fillText(fit(label(i),Wd-2*PAD-70),PAD+64,y)}}
- y+=80;x.font='500 26px '+F;x.fillStyle='#636366';x.fillText('Монтаж-счётчик',PAD,y);
+ y+=80;x.font='500 26px '+F;x.fillStyle='#636366';x.fillText('ЗППП',PAD,y);
  const url=cv.toDataURL('image/png');
  modal(`<h3>Отчёт картинкой</h3><img class="repim" src="${url}" alt="Отчёт"><div class="acts">${navigator.share?'<button class="btn main" data-rshare>Поделиться</button>':''}<button class="btn${navigator.share?'':' main'}" data-rdl="otchet-${fmt(P.start).replace(/\s/g,'-')}.png">Скачать</button><button class="btn" data-x>Закрыть</button></div>`);window._repUrl=url;window._repCv=cv}
 document.addEventListener('click',async e=>{if(e.target.closest('#repimg')){reportImage();return}
