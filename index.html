@@ -1243,6 +1243,10 @@ function party(t,kind){try{navigator.vibrate&&navigator.vibrate([30,60,30,60,60]
 }
 function toast(msg,id){$('#tmsg').textContent=msg;undoId=id;$('#undo').style.display=id?'':'none';$('#toast').classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>{$('#toast').classList.remove('on');undoId=null},5000)}
 function modal(html){$('#box').innerHTML=html;$('#modal').classList.add('on')}
+// перед переходом по ссылке — спросить
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a||a.closest('#modal')||a.dataset.go)return;e.preventDefault();e.stopImmediatePropagation();
+ const u=a.href,sh=u.replace(/^https?:\/\/(www\.)?/,'');modal(`<h3>Перейти по ссылке?</h3><div style="color:var(--mute);font-size:14px;word-break:break-all">${esc(sh.length>90?sh.slice(0,90)+'…':sh)}</div><div class="acts"><a class="btn main" data-go="1" href="${esc(u)}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Перейти</a><button class="btn" data-x>Отмена</button></div>`)},true);
+document.addEventListener('click',e=>{if(e.target.closest('#modal a[data-go]'))setTimeout(()=>{try{close()}catch(err){$('#modal').classList.remove('on')}},50)});
 function close(){$('#modal').classList.remove('on')}
 function burst(btn,color){
   const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
