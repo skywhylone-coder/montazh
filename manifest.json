@@ -1,6 +1,6 @@
 {
-  "name": "Монтаж-счётчик",
-  "short_name": "Монтаж",
+  "name": "ЗППП",
+  "short_name": "ЗППП",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,7 +8,17 @@
   "theme_color": "#1c1c1e",
   "lang": "ru",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
