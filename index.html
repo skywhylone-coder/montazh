@@ -947,7 +947,10 @@ body.selmode .list li.it.mk::after{content:none}
  .wrap{padding-bottom:110px!important}
 }
 </style>
-<script>try{var t=localStorage.getItem('mc_theme');if(t)document.write('<style id="mcTheme">html,body{color-scheme:'+t+'!important}</style>');var R0=document.documentElement;R0.setAttribute('data-dvar',localStorage.getItem('mc_dvar')||'grey');R0.setAttribute('data-glass',localStorage.getItem('mc_glass')||'1');if(t)R0.setAttribute('data-mc-theme',t);R0.setAttribute('data-jokes',localStorage.getItem('mc_jokes')||'1');R0.setAttribute('data-anim',localStorage.getItem('mc_anim')||'1')}catch(e){}
+<script>try{var t=localStorage.getItem('mc_theme');if(t)document.write('<style id="mcTheme">html,body{color-scheme:'+t+'!important}
+/* кнопки без обводки: только простой фон */
+:root{--gbtn:none!important}
+</style>');var R0=document.documentElement;R0.setAttribute('data-dvar',localStorage.getItem('mc_dvar')||'grey');R0.setAttribute('data-glass',localStorage.getItem('mc_glass')||'1');if(t)R0.setAttribute('data-mc-theme',t);R0.setAttribute('data-jokes',localStorage.getItem('mc_jokes')||'1');R0.setAttribute('data-anim',localStorage.getItem('mc_anim')||'1')}catch(e){}
 try{var _an=Element.prototype.animate;Element.prototype.animate=function(k,o){if(document.documentElement.dataset.anim==='0'){o=typeof o==='number'?{duration:0}:Object.assign({},o||{},{duration:0,delay:0})}return _an.call(this,k,o)}}catch(e){}
 try{if(window.self!==window.top)document.documentElement.classList.add('inframe')}catch(e){document.documentElement.classList.add('inframe')}
 try{if(navigator.vibrate){var _vb=navigator.vibrate.bind(navigator);navigator.vibrate=function(p){try{if(localStorage.getItem('mc_vib')==='0')return false}catch(e){}return _vb(p)}}}catch(e){}</script>
