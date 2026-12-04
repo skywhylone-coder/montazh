@@ -891,6 +891,7 @@ body.noenter .wrap>*{animation:none!important}
 .list li.it+li.it::before{left:40px!important}
 .list li.it .eyeb,.list li.it .eyeb:hover,.list li.it .eyeb:focus,.list li.it .eyeb:active{background:none!important;box-shadow:none!important;outline:none}
 .list li.it .eyeb:hover{color:var(--ink)}
+.list li.it :is(.cp1,[data-del]),.list li.it :is(.cp1,[data-del]):is(:hover,:focus,:active){background:none!important;box-shadow:none!important;outline:none}.list li.it .cp1:hover{color:var(--ink)}.list li.it [data-del]:hover{color:var(--red)}
 
 /* закладка */
 .list li.it.mk::after{content:"";position:absolute;left:-7px;top:6px;width:7px;height:20px;background:#ff9f0a;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);border-radius:1px 2px 0 0}
