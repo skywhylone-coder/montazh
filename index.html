@@ -954,6 +954,8 @@ body.selmode .list li.it.mk::after{content:none}
 a[data-href]{cursor:pointer}
 
 .fhn .fext{display:none!important}
+
+.hw h1{cursor:pointer;-webkit-user-select:none;user-select:none}
 </style>
 <script>try{var t=localStorage.getItem('mc_theme');if(t)document.write('<style id="mcTheme">html,body{color-scheme:'+t+'!important}</style>');var R0=document.documentElement;R0.setAttribute('data-dvar',localStorage.getItem('mc_dvar')||'grey');R0.setAttribute('data-glass',localStorage.getItem('mc_glass')||'1');if(t)R0.setAttribute('data-mc-theme',t);R0.setAttribute('data-jokes',localStorage.getItem('mc_jokes')||'1');R0.setAttribute('data-anim',localStorage.getItem('mc_anim')||'1')}catch(e){}
 try{var _an=Element.prototype.animate;Element.prototype.animate=function(k,o){if(document.documentElement.dataset.anim==='0'){o=typeof o==='number'?{duration:0}:Object.assign({},o||{},{duration:0,delay:0})}return _an.call(this,k,o)}}catch(e){}
@@ -1220,7 +1222,7 @@ function reportImage(){const P=cur(),rows=numbered(P.id);if(!rows.length){toast(
   x.font='600 32px '+F;x.fillStyle='#8e8e93';const cn=String(g.r.length);x.fillText(cn,Wd-PAD-x.measureText(cn).width,y);y+=4;let pf=null;
   for(const i of g.r){if((i.folder||'')!==pf){pf=i.folder||'';if(pf){y+=44;x.font='500 26px '+F;x.fillStyle='#8e8e93';x.fillText('📁 '+pf,PAD,y)}}
    y+=LH;x.font='500 30px '+F;x.fillStyle='#636366';const num=String(i.n)+'.';x.fillText(num,PAD,y);x.fillStyle='#f2f2f7';x.fillText(fit(label(i),Wd-2*PAD-70),PAD+64,y)}}
- y+=80;x.font='500 26px '+F;x.fillStyle='#636366';x.fillText('ЗППП',PAD,y);
+ y+=80;x.font='500 26px '+F;x.fillStyle='#636366';x.fillText(window.APPN||'ЗППП',PAD,y);
  const url=cv.toDataURL('image/png');
  modal(`<h3>Отчёт картинкой</h3><img class="repim" src="${url}" alt="Отчёт"><div class="acts">${navigator.share?'<button class="btn main" data-rshare>Поделиться</button>':''}<button class="btn${navigator.share?'':' main'}" data-rdl="otchet-${fmt(P.start).replace(/\s/g,'-')}.png">Скачать</button><button class="btn" data-x>Закрыть</button></div>`);window._repUrl=url;window._repCv=cv}
 document.addEventListener('click',async e=>{if(e.target.closest('#repimg')){reportImage();return}
@@ -1247,6 +1249,11 @@ function party(t,kind){try{navigator.vibrate&&navigator.vibrate([30,60,30,60,60]
 }
 function toast(msg,id){$('#tmsg').textContent=msg;undoId=id;$('#undo').style.display=id?'':'none';$('#toast').classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>{$('#toast').classList.remove('on');undoId=null},5000)}
 function modal(html){$('#box').innerHTML=html;$('#modal').classList.add('on')}
+// название меняется при каждом входе и по нажатию
+{const NAMES=['ЗППП','Монтаж-счётчик','Кол-во рилсов','Счётчик роликов','SixSeven','Шортсометр','Ролики и рублики','Рендер-бухгалтерия','750 за штуку','Склейка-касса','Ctrl+S и в кассу','Монтажная ведомость','Таймлайн зарплаты','Кадр за кадром'];
+ let last='';try{last=localStorage.getItem('mc_name')||''}catch(e){}
+ const pick=()=>{let n;do{n=NAMES[Math.floor(Math.random()*NAMES.length)]}while(n===last&&NAMES.length>1);last=n;try{localStorage.setItem('mc_name',n)}catch(e){}window.APPN=n;document.title=n;document.querySelectorAll('.hw h1').forEach(h=>h.textContent=n)};
+ pick();document.addEventListener('click',e=>{const h=e.target.closest('.hw h1');if(!h)return;pick();h.animate&&h.animate([{opacity:.3,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})});}
 // перед переходом по ссылке — спросить
 window.addEventListener('click',e=>{const a=e.target.closest('a[data-href],a[href^="http"]');if(!a||a.closest('#modal')||a.dataset.go)return;e.preventDefault();e.stopImmediatePropagation();
  const u=a.dataset.href||a.href,sh=u.replace(/^https?:\/\/(www\.)?/,'');modal(`<h3>Перейти по ссылке?</h3><div style="color:var(--mute);font-size:14px;word-break:break-all">${esc(sh.length>90?sh.slice(0,90)+'…':sh)}</div><div class="acts"><a class="btn main" data-go="1" href="${esc(u)}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Перейти</a><button class="btn" data-x>Отмена</button></div>`)},true);
