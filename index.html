@@ -16,7 +16,7 @@
    PICTURE: сам рабочий список клиентов и роликов
    COLOUR and TYPE: светлый/тёмный системный фон, синий акцент, Inter
    LAYOUT: одна колонка 720px, шапка по центру, карточки-секции */
-:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f5f5f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#86868b,#98989d);--line:light-dark(#e8e8ed,#2c2c2e);--acc:light-dark(#0071e3,#0a84ff);--red:light-dark(#e30000,#ff453a);--green:light-dark(#1a9e3f,#30d158);--glass:var(--card)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f5f5f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#86868b,#98989d);--line:light-dark(#e8e8ed,#2c2c2e);--acc:light-dark(#0066ff,#1a82ff);--red:light-dark(#e30000,#ff453a);--green:light-dark(#1a9e3f,#30d158);--glass:var(--card)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scrollbar-gutter:stable;overflow-y:scroll;overflow-anchor:none}body,*{overflow-anchor:none}
@@ -157,9 +157,9 @@ body.arc #sh,body.arc #stats{display:none}
 .gsep{display:inline-block;width:1px;height:16px;margin:0 6px;background:light-dark(#d2d2d7,#3a3a3c);align-self:center;flex:none}
 
 /* мягкие синие кнопки: ярко только при наведении */
-.seg .side{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);transition:background .15s,color .15s,transform .1s}
+.seg .side{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);transition:background .15s,color .15s,transform .1s}
 .seg .side:hover{background:var(--acc);color:#fff;filter:none}
-.btn.main,.back{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);transition:background .15s,color .15s}
+.btn.main,.back{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);transition:background .15s,color .15s}
 .btn.main:hover,.back:hover{background:var(--acc);color:#fff;filter:none}
 .addc,.more,.wrap>.acts .btn.main{color:color-mix(in srgb,var(--acc) 65%,var(--mute));transition:color .15s,background .15s}
 .addc:hover,.more:hover{color:var(--acc)}
@@ -343,8 +343,8 @@ html{background:
  background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06))!important;color:var(--ink)!important;box-shadow:var(--gbtn)!important;transition:background .15s,transform .1s!important}
 .edact .btn:hover,.box .acts .btn:hover{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.11))!important}
 .edact .btn:active,.box .acts .btn:active{transform:scale(.97)}
-.edact .btn.main,.box .acts .btn.main{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;color:var(--acc)!important}
-.edact .btn.main:hover,.box .acts .btn.main:hover{background:color-mix(in srgb,var(--acc) 28%,transparent)!important;color:var(--acc)!important}
+.edact .btn.main,.box .acts .btn.main{background:color-mix(in srgb,var(--acc) 26%,transparent)!important;color:var(--acc)!important}
+.edact .btn.main:hover,.box .acts .btn.main:hover{background:color-mix(in srgb,var(--acc) 38%,transparent)!important;color:var(--acc)!important}
 .box .acts .btn.danger{background:color-mix(in srgb,var(--red) 14%,transparent)!important;color:var(--red)!important}
 .box .acts .btn.danger:hover{background:color-mix(in srgb,var(--red) 24%,transparent)!important}
 .edact{gap:8px!important}
@@ -435,11 +435,11 @@ html{background:
 .tsal b{color:var(--ink);font-weight:600}
 .tsal:hover{background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07))}
 
-.list li.fh{cursor:pointer}
+.list li.fh{cursor:default}
 .ftg{margin-left:auto;display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:var(--mute);font:500 12px Inter,system-ui,sans-serif;padding:3px 6px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s}
 .ftg svg{width:13px;height:13px;transition:transform .25s}
 .ftg[aria-expanded=true] svg{transform:rotate(180deg)}
-.list li.fh:hover .ftg{color:var(--ink);background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07))}
+.list li.fh .ftg:hover{color:var(--ink);background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07))}
 .list li.fh.fshut{padding-bottom:8px}
 /* иконки панели: прозрачность на всю иконку, без светлых наложений линий */
 .tabbar button{color:light-dark(#1d1d1f,#fff)!important}
@@ -568,8 +568,8 @@ html{background:
 .edrow input,.edf input,.box input,.box textarea{background:light-dark(rgba(255,255,255,.45),rgba(0,0,0,.13))!important;box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.25)),0 0 0 1px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.06))!important}
 .edrow input:focus,.edf input:focus,.box input:focus{box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.35)),0 0 0 1px var(--acc)!important}
 
-.srow .btn.main,.srow2 .btn.main,.edact .btn.main,.box .acts .btn.main{background:light-dark(color-mix(in srgb,var(--acc) 18%,transparent),rgba(90,169,255,.13))!important;color:light-dark(#0071e3,#7dbaff)!important}
-.srow .btn.main:hover,.srow2 .btn.main:hover,.edact .btn.main:hover,.box .acts .btn.main:hover{background:light-dark(color-mix(in srgb,var(--acc) 28%,transparent),rgba(90,169,255,.2))!important;color:light-dark(#0071e3,#9ccbff)!important}
+.srow .btn.main,.srow2 .btn.main,.edact .btn.main,.box .acts .btn.main{background:light-dark(color-mix(in srgb,var(--acc) 26%,transparent),rgba(26,130,255,.22))!important;color:light-dark(#0062f5,#3d9bff)!important}
+.srow .btn.main:hover,.srow2 .btn.main:hover,.edact .btn.main:hover,.box .acts .btn.main:hover{background:light-dark(color-mix(in srgb,var(--acc) 38%,transparent),rgba(26,130,255,.32))!important;color:light-dark(#0062f5,#5cadff)!important}
 .edcp{background:none!important;box-shadow:none!important}
 .edcp:hover{background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06))!important}
 
@@ -1154,7 +1154,7 @@ function render(){
     const nmTxt=`${esc(c.id?cc.name:'Без клиента')}`;
     const head=`<li class="grp" style="--c:${esc(cc.color)}"><b class="cn cnl">${g.filter(x=>!x.hidden).length}</b>${GV>N?`<button class="gname" data-tog="${esc(key)}" aria-expanded="${op}" title="${op?'Свернуть':'Показать все'}">${nmTxt}</button>`:`<span class="gname">${nmTxt}</span>`}<span class="gr">${nm}${nm&&(dir||srt)?'<i class="gsep"></i>':''}${dir}${srt}</span></li>`;
     g=[...g.filter(i=>!i.folder),...g.filter(i=>i.folder)];if(dsc)g=[...g.filter(i=>!i.folder).reverse(),...g.filter(i=>i.folder).reverse()];{const fo=[];g.forEach(i=>{const f=i.folder||'';if(!fo.includes(f))fo.push(f)});g=fo.flatMap(f=>g.filter(i=>(i.folder||'')===f))}const vis=col?g.slice(0,N):g;let body='',pf=null,fi=0,fshut=false,lastFk='',pfk='',pfc=0;const fend=()=>{if(pfk&&!fshut&&!col&&pfc>4)body+=`<li class="fend"><button class="fjump" data-fjt="${esc(pfk)}" title="В начало папки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg><span>в начало папки</span></button></li>`};const multi=new Set(g.map(i=>i.folder||'')).size>1||g.some(i=>i.folder);
-    for(const i of vis){const f=i.folder||'';if(multi&&f!==pf){fend();const fk=key+'\u0001'+f,fo=col||!!QQ||!!window._mk||GV<=1||new Set(g.map(x=>x.folder||'')).size<=1||(fk in foldOpen?foldOpen[fk]:fi===0),fc=g.filter(x=>(x.folder||'')===f&&!x.hidden).length;pfk=fk;pfc=fc;fi++;fshut=!fo;if(fo&&!col)lastFk=fk;body+=`<li class="fh${pf===null?' first':''}${f?'':' nof'}${fo?'':' fshut'}" data-fcl="${esc(key)}" data-fn="${esc(f)}"><span class="fhn${flink(key,f)?' hasl':''}" title="Изменить папку">${f?'📁 '+esc(f):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>нет папки'}${flink(key,f)?'<svg class="fext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>':''}</span><button class="fcp" data-fcp="1" title="Скопировать все ролики папки" aria-label="Скопировать папку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>${col||!fo||fc<5?'':`<button class="fjump fdn" data-fjb="${esc(fk)}" title="В конец папки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 13l6 6 6-6"/></svg></button>`}${col||GV<=1||new Set(g.map(x=>x.folder||'')).size<=1?'':`<button class="ftg" data-ftg="${esc(fk)}" aria-expanded="${fo}" title="${fo?'Свернуть папку':'Показать ролики папки'}"><span>${fc}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`}</li>`;pf=f}if(fshut)continue;let rh=row(i);if(col)rh=rh.replace('<li class="it','<li data-pk="'+esc(key)+'" class="it peek');body+=rh}if(multi)fend();
+    for(const i of vis){const f=i.folder||'';if(multi&&f!==pf){fend();const fk=key+'\u0001'+f,fo=col||!!QQ||!!window._mk||GV<=1||new Set(g.map(x=>x.folder||'')).size<=1||(fk in foldOpen?foldOpen[fk]:fi===0),fc=g.filter(x=>(x.folder||'')===f&&!x.hidden).length;pfk=fk;pfc=fc;fi++;fshut=!fo;if(fo&&!col)lastFk=fk;body+=`<li class="fh${pf===null?' first':''}${f?'':' nof'}${fo?'':' fshut'}" data-fcl="${esc(key)}" data-fn="${esc(f)}"><span class="fhn${flink(key,f)?' hasl':''}" title="Изменить папку">${f?'📁 '+esc(f):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>нет папки'}${flink(key,f)?'<svg class="fext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>':''}</span><button class="fcp" data-fcp="1" title="Скопировать все ролики папки" aria-label="Скопировать папку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>${col||!fo||fc<5?'':`<button class="fjump fdn" data-fjb="${esc(fk)}" title="В конец папки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 13l6 6 6-6"/></svg><span>в конец папки</span></button>`}${col||GV<=1||new Set(g.map(x=>x.folder||'')).size<=1?'':`<button class="ftg" data-ftg="${esc(fk)}" aria-expanded="${fo}" title="${fo?'Свернуть папку':'Показать ролики папки'}"><span>${fc}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`}</li>`;pf=f}if(fshut)continue;let rh=row(i);if(col)rh=rh.replace('<li class="it','<li data-pk="'+esc(key)+'" class="it peek');body+=rh}if(multi)fend();
     const more=GV>N&&op?`<li class="mo"><button class="more" data-tog="${esc(key)}" data-up="1">Свернуть</button>${multi&&lastFk&&fi>1?`<button class="ftg fmore" data-ftg="${esc(lastFk)}" aria-expanded="true" title="Свернуть папку «${esc(lastFk.split('\u0001')[1]||'без папки')}»"><span>папку</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</li>`:'';
     return `<div class="panel cp${col?' colp':''}" data-pk="${esc(key)}"><ul class="list" data-cl="${esc(key)}">${head}${body}${more}</ul></div>`};
   {const HID=allItems.filter(i=>i.hidden&&i.period===pid),base=rows.concat(HID.map(i=>Object.assign({},i,{n:''}))).sort((a,b)=>(a.ord??a.ts)-(b.ord??b.ts));const MK=!!window._mk;const L0=MK?base.filter(i=>i.mark):base;const L=QQ?L0.filter(i=>[label(i),i.title,i.link,i.src,i.folder].some(v=>v&&String(v).toLowerCase().includes(QQ))):L0;
@@ -1293,7 +1293,7 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-fjb],[data
  if(j.dataset.fjb){const all=folderRows(k),last=all[all.length-1],nx=last.nextElementSibling,y=nx&&nx.matches('li.fh')?nx.getBoundingClientRect().top:last.getBoundingClientRect().bottom;jumpTo(scrollY+y-(86+innerHeight-118)/2)}
  else{const [cid,f]=k.split('\u0001'),h=[...document.querySelectorAll(`.panel[data-pk="${CSS.escape(cid)}"] li.fh`)].find(x=>x.dataset.fn===f);if(h)jumpTo(scrollY+h.getBoundingClientRect().top-(86+innerHeight-118)/2)}},true);
 document.addEventListener('click',e=>{const fm=e.target.closest('.fmore');if(fm){e.stopPropagation();foldAnim(fm.dataset.ftg,false);return}
- const h=e.target.closest('li.fh');if(!h||e.target.closest('.fhn,.fcp,.fed,.fjump'))return;const b=h.querySelector('.ftg');if(!b)return;e.stopPropagation();foldAnim(b.dataset.ftg,b.getAttribute('aria-expanded')!=='true')},true);
+ const b=e.target.closest('li.fh .ftg');if(!b)return;e.stopPropagation();foldAnim(b.dataset.ftg,b.getAttribute('aria-expanded')!=='true')},true);
 window.closeArc=()=>{if(view){view=null;editing=null;render()}};
 window.arcSub=()=>{if(document.body.dataset.tab!=='arch')return;const el=document.getElementById('tabs');if(!el)return;if(view&&cfg){const P=cur();el.textContent=fmt(P.start)+' — '+fmt(pend(P))}else el.textContent='Прошлые периоды'};
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='q')return;clearTimeout(qT);qT=setTimeout(()=>{window._q=e.target.value;document.getElementById('srch').classList.toggle('has',!!e.target.value);render()},120)});
