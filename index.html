@@ -1125,7 +1125,7 @@ async function pullNames(cid){const its=items.filter(i=>i.period===cur().id&&(!c
   if(!got.length){toast(k?'Все названия уже актуальные':'Не получилось подтянуть');return}
   await tx('названия',async()=>{for(const [it,t] of got)await W('update','items/'+it.id,{title:t})});for(const [it] of got)changed.add(it.id);render();toast('Обновлено названий: '+got.length)}
 let colAnim=false;
-function collapseG(key,up){const sel=`.panel[data-pk="${CSS.escape(key)}"]`,p0=document.querySelector(sel);if(p0){const ew=p0.querySelector('.edwrap');if(ew){const li=ew.closest('li.it');ew.remove();li&&li.classList.remove('editing');editing=null}}if(!p0||colAnim){openG.delete(key);render();return}
+function collapseG(key,up){const sel=`.panel[data-pk="${CSS.escape(key)}"]`,p0=document.querySelector(sel);if(p0){const ew=p0.querySelector('.edwrap');if(ew){autoSave();const li=ew.closest('li.it');ew.remove();li&&li.classList.remove('editing');editing=null}}if(!p0||colAnim){openG.delete(key);render();return}
   const h0=p0.offsetHeight,old=p0.innerHTML,top=p0.getBoundingClientRect().top,s0=scrollY,s1=up&&top<0?Math.max(0,top+scrollY-16):s0;
   openG.delete(key);render();const p1=document.querySelector(sel);if(!p1)return;const h1=p1.offsetHeight,neu=p1.innerHTML;
   p1.innerHTML=old;p1.style.height=h0+'px';p1.style.overflow='hidden';colAnim=true;{const ul=p1.querySelector('.list');if(ul)[...ul.children].slice(1).forEach(x=>x.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-in',fill:'forwards'}))}
@@ -1262,7 +1262,11 @@ function openEdit(id){
  li.classList.add('editing');li.insertAdjacentHTML('beforeend',edForm(it,cl(it.client),true));
  const w=li.querySelector('.edwrap');void w.offsetHeight;w.classList.remove('shut');
  const f=w.querySelector('#et');w.addEventListener('transitionend',e=>{if(e.target===w&&e.propertyName==='grid-template-rows'&&f&&editing===id)try{f.focus({preventScroll:true})}catch(err){}},{once:true})}
-function edClose(done){const w=document.querySelector('.edwrap');const fin0=()=>{const li=w&&w.closest('li.it');if(w)w.remove();if(li)li.classList.remove('editing');editing=null;if(done)done()};
+function edVals(){const et=document.getElementById('et');if(!et)return null;const g=id=>{const e=document.getElementById(id);return e?e.value.trim():''};return{title:g('et'),link:g('el'),folder:g('ef'),src:g('es')}}
+function autoSave(){const id=editing,v=edVals();if(!id||!v)return;const it=allItems.find(x=>x.id===id);if(!it)return;
+ if(v.title===(it.title||'')&&v.link===(it.link||'')&&v.folder===(it.folder||'')&&v.src===(it.src||''))return;
+ tx('изменение ролика',()=>W('update','items/'+id,{title:v.title||nameFromLink(v.link),link:v.link,folder:v.folder,src:v.src}))}
+function edClose(done,skip){if(!skip)autoSave();const w=document.querySelector('.edwrap');const fin0=()=>{const li=w&&w.closest('li.it');if(w)w.remove();if(li)li.classList.remove('editing');editing=null;if(done)done()};
  if(!w){editing=null;if(done)done();return}
  if(document.activeElement&&w.contains(document.activeElement))document.activeElement.blur();
  w.classList.add('shut');let fin=false;const end=()=>{if(fin)return;fin=true;fin0()};w.addEventListener('transitionend',e=>{if(e.target===w&&e.propertyName==='grid-template-rows')end()});setTimeout(end,280)}
@@ -1299,7 +1303,7 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-fjb],[data
  else{const [cid,f]=k.split('\u0001'),h=[...document.querySelectorAll(`.panel[data-pk="${CSS.escape(cid)}"] li.fh`)].find(x=>x.dataset.fn===f);if(h)jumpTo(scrollY+h.getBoundingClientRect().top-(86+innerHeight-118)/2)}},true);
 document.addEventListener('click',e=>{const fm=e.target.closest('.fmore');if(fm){e.stopPropagation();foldAnim(fm.dataset.ftg,false);return}
  const b=e.target.closest('li.fh .ftg');if(!b)return;e.stopPropagation();foldAnim(b.dataset.ftg,b.getAttribute('aria-expanded')!=='true')},true);
-window.closeArc=()=>{if(view){view=null;editing=null;render()}};
+window.closeArc=()=>{if(view){autoSave();view=null;editing=null;render()}};
 window.arcSub=()=>{if(document.body.dataset.tab!=='arch')return;const el=document.getElementById('tabs');if(!el)return;if(view&&cfg){const P=cur();el.textContent=fmt(P.start)+' — '+fmt(pend(P))}else el.textContent='Прошлые периоды'};
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='q')return;clearTimeout(qT);qT=setTimeout(()=>{window._q=e.target.value;document.getElementById('srch').classList.toggle('has',!!e.target.value);render()},120)});
 document.addEventListener('click',e=>{if(!e.target.closest('#qmk'))return;window._mk=!window._mk;document.getElementById('qmk').classList.toggle('on',window._mk);render()});
@@ -1599,9 +1603,9 @@ document.addEventListener('click',async e=>{
   else if(d.nreq)await pullNames(d.nreq);
   else if(t.id==='lock'){if(db.isEditor()){modal(`<h3>Выйти из редактирования?</h3><div style="color:var(--mute);font-size:14px">Останется только просмотр. Чтобы снова менять, понадобится пароль.</div><div class="acts"><button class="btn" data-x>Отмена</button><button class="btn main" data-lout>Выйти</button></div>`)}else{await db.login();updLock()}}
   else if('lout' in d){db.logout();close();updLock();toast('Теперь только просмотр')}
-  else if('cancel' in d){edClose()}
-  else if(d.open){view=d.open;editing=null;render();scrollTo({top:0,behavior:'smooth'})}
-  else if(t.id==='back'||t.id==='tback'){view=null;editing=null;render();scrollTo({top:0})}
+  else if('cancel' in d){edClose(null,true)}
+  else if(d.open){autoSave();view=d.open;editing=null;render();scrollTo({top:0,behavior:'smooth'})}
+  else if(t.id==='back'||t.id==='tback'){autoSave();view=null;editing=null;render();scrollTo({top:0})}
   else if(t.id==='per')modal(`<h3>Даты периода</h3><div class="dates"><label>С<input type="date" id="ds" value="${iso(cur().start)}"></label><label>По<input type="date" id="de" value="${iso(pend(cur()))}"></label></div><div class="acts"><button class="btn main" data-dok>Сохранить</button><button class="btn" data-x>Отмена</button></div>`);
   else if('dok' in d){const s=$('#ds').value,en=$('#de').value;if(!s||!en)return;let a=fromIso(s),b=fromIso(en);if(b<a)[a,b]=[b,a];close();if(view)await saveCfg({past:cfg.past.map(p=>p.id===view?{id:p.id,start:a,end:b}:p)});else await saveCfg({period:{id:cfg.period.id,start:a,end:b}})}
   else if(t.id==='clr'){const n=items.filter(i=>i.period===cur().id).length;if(!n&&!view){toast('Тут и так пусто');return}modal(`<h3>${view?'Удалить период?':'Стереть всё?'}</h3><div>${view?'Период пропадёт из архива вместе с '+n+' '+plural(n)+'.':'Удалятся все '+n+' '+plural(n)+' за этот период.'} Вернуть не получится.</div><div class="acts"><button class="btn danger" data-clrok>Стереть</button><button class="btn" data-x>Отмена</button></div>`)}
@@ -1614,7 +1618,7 @@ document.addEventListener('click',async e=>{
   else if(d.edit)openEdit(d.edit)
   else if(d.eye){const it=allItems.find(x=>x.id===d.eye);if(!it)return;await tx(it.hidden?'возврат ролика':'скрытие ролика',()=>W('update','items/'+d.eye,{hidden:!it.hidden}))}
   else if(d.hide){const it=allItems.find(x=>x.id===d.hide);if(!it)return;const h=!it.hidden;await new Promise(res=>edClose(res));await tx(h?'скрытие ролика':'возврат ролика',()=>W('update','items/'+d.hide,{hidden:h}));toast(h?'Ролик скрыт':'Ролик снова виден')}
-  else if(d.save){const title=$('#et').value.trim(),link=$('#el').value.trim(),folder=$('#ef').value.trim(),src=($('#es')?$('#es').value.trim():'');await new Promise(res=>edClose(res));await tx('изменение ролика',()=>W('update','items/'+d.save,{title:title||nameFromLink(link),link,folder,src}))}
+  else if(d.save){edClose()}
   else if(t.id==='copy'){const n=items.filter(i=>i.period===cur().id).length;if(!n){toast('Нечего копировать');return}modal(`<h3>Скопировать отчёт?</h3><div>В буфер попадёт отчёт за период: ${n} ${plural(n)} со ссылками.</div><div class="acts"><button class="btn main" data-cpok>Скопировать</button><button class="btn" data-x>Отмена</button></div>`)}
   else if('cpok' in d){close();const P=cur();copyText(report(P.id,P.start,pend(P)))}
   else if(t.id==='tosheet'){const rows=sheetRows(),n=rows.filter(Boolean).length;if(!n){toast('Нечего переносить');return}const P=cur();
