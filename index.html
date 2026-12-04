@@ -1250,7 +1250,7 @@ function party(t,kind){try{navigator.vibrate&&navigator.vibrate([30,60,30,60,60]
 function toast(msg,id){$('#tmsg').textContent=msg;undoId=id;$('#undo').style.display=id?'':'none';$('#toast').classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>{$('#toast').classList.remove('on');undoId=null},5000)}
 function modal(html){$('#box').innerHTML=html;$('#modal').classList.add('on')}
 // название меняется при каждом входе и по нажатию
-{const NAMES=['ЗППП','Монтаж-счётчик','Кол-во рилсов','Счётчик роликов','SixSeven','Шортсометр','Ролики и рублики','Рендер-бухгалтерия','750 за штуку','Склейка-касса','Ctrl+S и в кассу','Монтажная ведомость','Таймлайн зарплаты','Кадр за кадром'];
+{const NAMES=['ЗППП','Монтаж-счётчик','Кол-во рилсов','Счётчик роликов','SixSeven','Шортсометр','Рендер-бухгалтерия'];
  let last='';try{last=localStorage.getItem('mc_name')||''}catch(e){}
  const pick=()=>{let n;do{n=NAMES[Math.floor(Math.random()*NAMES.length)]}while(n===last&&NAMES.length>1);last=n;try{localStorage.setItem('mc_name',n)}catch(e){}window.APPN=n;document.title=n;document.querySelectorAll('.hw h1').forEach(h=>h.textContent=n)};
  pick();document.addEventListener('click',e=>{const h=e.target.closest('.hw h1');if(!h)return;pick();h.animate&&h.animate([{opacity:.3,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})});}
