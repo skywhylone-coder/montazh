@@ -1445,28 +1445,32 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#y_btn');i
   if(!(await db.login()))return;yaGo()});
 async function yaCatch(){const m=/access_token=([^&]+)/.exec(location.hash||'');if(!m||!db)return;history.replaceState(null,'',location.pathname+location.search);
   toast('Подключаю Диск…');try{const lg=await db.yrpc('ya_save',{p_token:decodeURIComponent(m[1])});toast('Диск подключён: '+lg)}catch(err){toast('Не подключился Диск, попробуй ещё раз')}yaStat()}
-async function addOwnFolder(cid,link,btn){
+async function addOwnFolder(cid,link,btn,pth){
   if(!db||!db.yrpc){toast('Ролики папкой добавляются на сайте');return}
-  if(!(await db.ystat())){toast('Сначала подключи Яндекс Диск в настройках');return}
+  if(!pth&&!(await db.ystat())){toast('Сначала подключи Яндекс Диск в настройках');return}
   if(btn&&btn.isConnected)burst(btn,cl(cid).color);
-  let rest=link.replace(/^https:\/\/disk\.yandex\.(ru|com)\/client\/disk/,'').split(/[?#]/)[0];let path;try{path='disk:'+(decodeURIComponent(rest)||'/')}catch(e){path='disk:'+rest}
+  let path=pth;if(!path){let rest=link.replace(/^https:\/\/disk\.yandex\.(ru|com)\/client\/disk/,'').split(/[?#]/)[0];try{path='disk:'+(decodeURIComponent(rest)||'/')}catch(e){path='disk:'+rest}}
   toast('Смотрю папку…');
   let r=null;try{r=await db.yrpc('ya_folder',{p_path:path})}catch(e){}
   if(!r||r.err){toast(r&&r.err===404?'Нет такой папки на Диске':'Не открылась папка');return}
   const files=(r.items||[]).filter(f=>VID.test(f.name)||/video/.test(f.media||'')).sort((a,b)=>natCmp(a.name,b.name));
   if(!files.length){toast('В папке нет роликов');return}
-  const haveT=new Set(items.filter(i=>i.client===cid).map(i=>(i.title||'').toLowerCase()));
-  const need=files.filter(f=>!haveT.has(f.name.replace(VID,'').trim().toLowerCase()));
-  if(!need.length){toast('Все ролики из папки уже есть');return}
-  let done=0;const noUrl=need.filter(f=>!f.url);
+  const nm=f=>f.name.replace(VID,'').trim().toLowerCase();
+  const byT=new Map(items.filter(i=>i.client===cid).map(i=>[(i.title||'').toLowerCase(),i]));
+  const need=[],fix=[];for(const f of files){const ex=byT.get(nm(f));if(!ex)need.push(f);else if(!/\/i\//.test(ex.link||''))fix.push([f,ex])}
+  if(!need.length&&!fix.length){toast('Все ролики из папки уже есть');return}
+  let done=0;const noUrl=need.concat(fix.map(x=>x[0])).filter(f=>!f.url);
   for(let k=0;k<noUrl.length;k+=5){await Promise.all(noUrl.slice(k,k+5).map(async f=>{try{f.url=await db.yrpc('ya_publish',{p_path:f.path})}catch(e){}done++;toast('Делюсь ссылками '+done+'/'+noUrl.length)}))}
   const have=new Set(items.map(i=>i.link));
-  const add=need.filter(f=>f.url&&!have.has(f.url));const bad=need.filter(f=>!f.url).length;
-  if(!add.length){toast(bad?'Не получилось взять ссылки':'Все ролики из папки уже есть');return}
+  const add=need.filter(f=>f.url&&!have.has(f.url)),fx=fix.filter(([f])=>f.url);const bad=noUrl.filter(f=>!f.url).length;
+  if(!add.length&&!fx.length){toast(bad?'Не получилось взять ссылки':'Все ролики из папки уже есть');return}
   const P=cur(),fold=r.name||cl(cid).folder||'',t0=Date.now();
-  try{await tx('папка',async()=>{for(let k=0;k<add.length;k+=5){await Promise.all(add.slice(k,k+5).map((f,j)=>{const ref=db.collection('items').doc();return W('set','items/'+ref.id,{client:cid,ts:t0+k+j,period:P.id,title:f.name.replace(VID,'').trim(),link:f.url,folder:fold})}))}if(fold&&flink(cid,fold)!==link){const fl=Object.assign({},cfg.flinks||{});fl[cid+'\u0001'+fold]=link;await saveCfg({flinks:fl})}});
-    const skip=files.length-add.length;toast(cl(cid).name+' +'+add.length+(skip?' (пропущено: '+skip+')':''))}catch(err){toast('Не добавилось, попробуй ещё раз')}
+  try{await tx('папка',async()=>{for(let k=0;k<add.length;k+=5){await Promise.all(add.slice(k,k+5).map((f,j)=>{const ref=db.collection('items').doc();return W('set','items/'+ref.id,{client:cid,ts:t0+k+j,period:P.id,title:f.name.replace(VID,'').trim(),link:f.url,folder:fold})}))}
+      for(let k=0;k<fx.length;k+=5){await Promise.all(fx.slice(k,k+5).map(([f,ex])=>W('update','items/'+ex.id,{link:f.url,folder:fold})))}
+      if(fold&&flink(cid,fold)!==link){const fl=Object.assign({},cfg.flinks||{});fl[cid+'\u0001'+fold]=link;await saveCfg({flinks:fl})}});
+    toast(cl(cid).name+(add.length?' +'+add.length:'')+(fx.length?(add.length?', ':' ')+'ссылки исправлены: '+fx.length:'')+(bad?', без ссылки: '+bad:''))}catch(err){toast('Не добавилось, попробуй ещё раз')}
 }
+async function pubFolder(cid,link,btn){let p=null;try{if(db&&db.ystat&&await db.ystat())p=await db.yrpc('ya_find',{p_link:link})}catch(e){}if(p)addOwnFolder(cid,link,btn,p);else addFolder(cid,link,btn)}
 async function addFolder(cid,link,btn){
   if(!db.ylist){toast('Ролики папкой добавляются на сайте, здесь — по одному');return}
   if(btn&&btn.isConnected)burst(btn,cl(cid).color);
@@ -1583,7 +1587,7 @@ document.addEventListener('click',async e=>{
   else if(d.sub){const last=items.filter(i=>i.period===cur().id&&i.client===d.sub).sort((a,b)=>b.ts-a.ts)[0];if(!last){toast('Тут и так ноль');return}
     try{await tx('−1',()=>W('delete','items/'+last.id));toast(cl(d.sub).name+' −1')}catch(err){toast('Не удалилось, попробуй ещё раз')}}
   else if(d.ladd){lnkBtn=t;modal(`<h3>${esc(cl(d.ladd).name)}: ссылка</h3><input id="li" placeholder="Ссылка на ролик или на папку" inputmode="url"><div class="acts"><button class="btn main" data-lok="${esc(d.ladd)}">Добавить</button><button class="btn" data-x>Отмена</button></div>`);const li=$('#li');li.focus();li.addEventListener('paste',()=>setTimeout(()=>{if(/^https?:\/\/\S+$/.test(li.value.trim()))$('[data-lok]').click()},0))}
-  else if(d.lok){const v=$('#li').value.trim();if(!v)return;close();if(isOwnLink(v))addOwnFolder(d.lok,v,lnkBtn);else if(isFolderLink(v))addFolder(d.lok,v,lnkBtn);else addItem(d.lok,v,lnkBtn)}
+  else if(d.lok){const v=$('#li').value.trim();if(!v)return;close();if(isOwnLink(v))addOwnFolder(d.lok,v,lnkBtn);else if(isFolderLink(v))pubFolder(d.lok,v,lnkBtn);else addItem(d.lok,v,lnkBtn)}
   else if(t.id==='undo'&&undoId){undoId=null;$('#toast').classList.remove('on');await undo()}
   else if(t.id==='rel'){t.querySelector('svg').style.transform='rotate(360deg)';setTimeout(()=>location.reload(),200)}
   else if(t.id==='shb'){const s=$('#stats'),o=!s.classList.contains('open');s.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
