@@ -847,7 +847,7 @@ html,body{touch-action:pan-y}
 .cmb.red,.cmb.red svg{color:var(--red)}
 #mvnew{margin-top:10px}
 /* режим выбора */
-body.selmode li.it .eb,body.selmode li.it .cp1,body.selmode li.it [data-del]{visibility:hidden}
+body.selmode li.it .eb{visibility:hidden}
 body.selmode li.it:not(.peek){cursor:pointer}
 body.selmode li.it:not(.peek)::after{content:none;;position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mute);transition:background .15s,box-shadow .15s}
 li.it .selc{position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border:0;padding:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--mute);opacity:.5;cursor:pointer;transition:background .15s,box-shadow .15s,opacity .15s;z-index:1}li.it .selc:hover{opacity:.9}body.selmode li.it .selc{opacity:1}li.it.sel .selc{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:none;opacity:1}li.it.peek .selc{display:none}
@@ -875,7 +875,7 @@ body.noenter .wrap>*{animation:none!important}
 .list li.it.hid .lt b::before{content:none!important}
 .list li.it.hid .eyeb{opacity:1;color:var(--ink)}
 .eyeb{padding:0;display:grid;place-items:center}.eyeb svg{width:16px;height:16px}
-body.selmode li.it .eyeb{visibility:hidden}
+
 .hrl{display:grid;gap:4px;margin:10px 0 4px;max-height:45vh;overflow:auto}
 .hrr{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 10px;border-radius:12px;background:light-dark(rgba(120,120,128,.08),rgba(255,255,255,.05))}
 .hrr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--ink)}
@@ -1364,7 +1364,7 @@ document.addEventListener('click',async e=>{const c=e.target.closest('[data-cm]'
   if(a==='hide'){const all=ids.every(id=>(allItems.find(x=>x.id===id)||{}).hidden);await tx(all?'возврат роликов':'скрытие роликов',async()=>{for(const id of ids)await W('update','items/'+id,{hidden:!all})});toast((all?'Показано: ':'Скрыто: ')+ids.length);selExit();return}
   if(a==='del'){modal(`<h3>Удалить ${ids.length} ${plural(ids.length)}?</h3><div>Отменить можно стрелкой «назад» сверху.</div><div class="acts"><button class="btn danger" data-seldelok>Удалить</button><button class="btn" data-x>Отмена</button></div>`);return}}
  if(e.target.closest('[data-seldelok]')){const ids=[...SEL];close();await tx('удаление роликов',async()=>{for(const id of ids)await W('delete','items/'+id)});toast('Удалено: '+ids.length);selExit();return}
- {const sc=e.target.closest('.selc');if(sc){e.preventDefault();e.stopImmediatePropagation();const li=sc.closest('li.it'),id=li&&li.dataset.id;if(!id)return;if(!document.body.classList.contains('selmode')){selEnter(id);return}SEL.has(id)?SEL.delete(id):SEL.add(id);li.classList.toggle('sel',SEL.has(id));selUpd();return}}if(document.body.classList.contains('selmode')){const li=e.target.closest('li.it');if(li&&!li.classList.contains('peek')&&!e.target.closest('a')){e.preventDefault();e.stopImmediatePropagation();const id=li.dataset.id;SEL.has(id)?SEL.delete(id):SEL.add(id);li.classList.toggle('sel',SEL.has(id));selUpd()}else if(!li&&!e.target.closest('#selbar,#modal,#ctx,.ctx,button,a,input,textarea,label,.tabbar,nav')){selExit()}}},true);
+ {const sc=e.target.closest('.selc');if(sc){e.preventDefault();e.stopImmediatePropagation();const li=sc.closest('li.it'),id=li&&li.dataset.id;if(!id)return;if(!document.body.classList.contains('selmode')){selEnter(id);return}SEL.has(id)?SEL.delete(id):SEL.add(id);li.classList.toggle('sel',SEL.has(id));if(!SEL.size){selExit();return}selUpd();return}}if(document.body.classList.contains('selmode')){const li=e.target.closest('li.it');if(li&&!li.classList.contains('peek')&&!e.target.closest('a,button')){e.preventDefault();e.stopImmediatePropagation();const id=li.dataset.id;SEL.has(id)?SEL.delete(id):SEL.add(id);li.classList.toggle('sel',SEL.has(id));if(!SEL.size){selExit();return}selUpd()}else if(!li&&!e.target.closest('#selbar,#modal,#ctx,.ctx,button,a,input,textarea,label,.tabbar,nav')){selExit()}}},true);
 function bulkAsk(kind,cid){const c=cl(cid),have=items.filter(i=>i.period===cur().id&&i.client===cid).length;
  modal(`<h3>${kind==='add'?'Сколько добавить?':'Сколько убрать?'}</h3><div>${esc(c.name)} · сейчас ${have} ${plural(have)}${kind==='sub'?'. Уберутся последние добавленные.':''}</div><input id="bulkn" type="number" inputmode="numeric" min="1" max="200" placeholder="Число"><div class="acts"><button class="btn ${kind==='add'?'main':'danger'}" data-bulkok="${kind}" data-bulkc="${esc(cid)}">${kind==='add'?'Добавить':'Убрать'}</button><button class="btn" data-x>Отмена</button></div>`);setTimeout(()=>{const i=$('#bulkn');if(i)i.focus()},80)}
 let lpT=0,lpFired=0;
