@@ -1340,7 +1340,7 @@ function folderPick(ids){const its=ids.map(id=>allItems.find(x=>x.id===id)).filt
 async function moveTo(f){const ids=window._mvIds||[];close();if(!ids.length)return;await tx('перенос в папку',async()=>{for(const id of ids)await W('update','items/'+id,{folder:f})});toast(ids.length>1?'Перенесено: '+ids.length:'Перенесено');selExit()}
 function selEnter(id){SEL.clear();if(id)SEL.add(id);document.body.classList.add('selmode');selUpd();render()}
 function selExit(){if(!document.body.classList.contains('selmode'))return;SEL.clear();document.body.classList.remove('selmode');render()}
-function selUpd(){const n=SEL.size,el=$('#seln');if(el)el.textContent=n?('Выбрано: '+n):'Выбери ролики';document.querySelectorAll('#selbar [data-sela]').forEach(b=>b.disabled=!n);
+function selUpd(){const n=SEL.size,el=$('#seln');if(el)el.textContent=n?('Выбрано: '+n):'Выбери ролики';document.querySelectorAll('#selbar [data-sela]').forEach(b=>b.disabled=!n&&b.dataset.sela!=='x'&&b.dataset.sela!=='all');
  const h=$('#selbar [data-sela="hide"]');if(h){const all=[...SEL].every(id=>(allItems.find(x=>x.id===id)||{}).hidden);h.textContent=n&&all?'Показать':'Скрыть'}
  const mk=$('#selbar [data-sela="mark"]');if(mk){const allm=[...SEL].every(id=>(allItems.find(x=>x.id===id)||{}).mark);mk.textContent=n&&allm?'Снять пометку':'Пометить'}}
 document.addEventListener('click',async e=>{const c=e.target.closest('[data-cm]');if(c){const id=c.dataset.cid,a=c.dataset.cm;close();
